@@ -13,7 +13,7 @@
   "summary": "Data Scientist experienced in predictive models (classification, regression, forecasting and clustering), ETL pipelines and dashboards. I work with Python, SQL, scikit-learn, XGBoost and Power BI, integrating heterogeneous sources and automating processes. Final-year Data Science student.",
   "stats": [
     { "value": "+1.1M", "label": "records integrated" },
-    { "value": "+15,000", "label": "assets migrated" },
+    { "value": "+15,000", "label": "maintenance assets migrated" },
     { "value": "3 days → hours", "label": "reporting time" },
     { "value": "5+", "label": "sources unified" }
   ],
@@ -36,7 +36,7 @@
       "period": "Sep 2024 – Feb 2026",
       "current": false,
       "highlights": [
-        "Led the rollout of the maintenance management system and the data migration of 15,000+ critical assets.",
+        "Led the rollout of the maintenance management system and the data migration of 15,000+ maintenance assets (railway equipment, buildings and offices) to the new system.",
         "Automated Power BI dashboards integrating 5+ sources (SAP-MM HANA, operational databases and spreadsheets), cutting report generation from 3 days to hours.",
         "Designed the data schema and KPIs of the maintenance plan reported to management and regulators.",
         "Designed the ingestion and transformation architecture of the Operational Intelligence Platform (reports, geospatial maps and operational metrics)."

@@ -13,7 +13,7 @@
   "summary": "Data Scientist con experiencia en modelos predictivos (clasificación, regresión, forecasting y clustering), pipelines ETL y dashboards. Trabajo con Python, SQL, scikit-learn, XGBoost y Power BI, integrando fuentes heterogéneas y automatizando procesos. Estudiante avanzado de la Licenciatura en Ciencia de Datos.",
   "stats": [
     { "value": "+1.1M", "label": "registros integrados" },
-    { "value": "+15.000", "label": "activos migrados" },
+    { "value": "+15.000", "label": "activos de mantenimiento migrados" },
     { "value": "3 días → horas", "label": "tiempo de reportes" },
     { "value": "5+", "label": "fuentes unificadas" }
   ],
@@ -36,7 +36,7 @@
       "period": "Sep 2024 – Feb 2026",
       "current": false,
       "highlights": [
-        "Lideré la implementación del sistema de gestión de mantenimiento y la migración de +15.000 activos críticos.",
+        "Lideré la implementación del sistema de gestión de mantenimiento y la migración de datos de +15.000 activos de mantenimiento (equipos ferroviarios, unidades edilicias y oficinas) al nuevo sistema.",
         "Automaticé tableros en Power BI integrando 5+ fuentes (SAP-MM HANA, bases operativas y planillas), reduciendo la generación de reportes de 3 días a horas.",
         "Diseñé el esquema de datos y los KPIs del plan de mantenimiento reportados a dirección y entes reguladores.",
         "Diseñé la arquitectura de ingesta y transformación de la Plataforma de Inteligencia Operativa (reportes, mapas geoespaciales y métricas operativas)."
