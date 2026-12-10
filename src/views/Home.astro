@@ -94,7 +94,7 @@ const featured = (
 <!-- Experiencia -->
 <section class="container-page py-16 sm:py-20">
   <SectionHeading
-    eyebrow="01 — Trayectoria"
+    eyebrow={lang === 'es' ? '01 — Trayectoria' : '01 — Career'}
     title={t('home.experienceTitle')}
     lead={t('home.experienceLead')}
   />
@@ -111,7 +111,7 @@ const featured = (
 <section class="border-t border-border/60 bg-surface/20">
   <div class="container-page py-16 sm:py-20">
     <SectionHeading
-      eyebrow="02 — Herramientas"
+      eyebrow={lang === 'es' ? '02 — Herramientas' : '02 — Tools'}
       title={t('home.skillsTitle')}
       lead={t('home.skillsLead')}
     />
@@ -125,7 +125,7 @@ const featured = (
 <section class="container-page py-16 sm:py-20">
   <div class="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
     <SectionHeading
-      eyebrow="03 — Casos"
+      eyebrow={lang === 'es' ? '03 — Casos' : '03 — Work'}
       title={t('home.projectsTitle')}
       lead={t('home.projectsLead')}
     />
@@ -153,7 +153,7 @@ const featured = (
 <section class="border-t border-border/60 bg-surface/20">
   <div class="container-page py-16 sm:py-20">
     <SectionHeading
-      eyebrow="04 — Comunidad"
+      eyebrow={lang === 'es' ? '04 — Comunidad' : '04 — Community'}
       title={t('home.talksTitle')}
       lead={t('home.talksLead')}
     />
