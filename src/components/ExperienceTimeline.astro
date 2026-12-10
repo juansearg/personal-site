@@ -1,0 +1,56 @@
+---
+import { useTranslations, type Lang } from '../i18n/utils';
+
+interface Item {
+  role: string;
+  company: string;
+  period: string;
+  current: boolean;
+  location?: string;
+  highlights: string[];
+}
+interface Props {
+  items: Item[];
+  lang: Lang;
+  id?: string;
+}
+const { items, lang, id } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<ol id={id} class="space-y-9 border-l border-border pl-6">
+  {
+    items.map((item) => (
+      <li class="relative">
+        <span
+          class:list={[
+            'absolute left-[-1.5rem] top-1.5 h-2.5 w-2.5 -translate-x-1/2 rounded-full ring-4 ring-bg',
+            item.current ? 'bg-accent' : 'bg-border',
+          ]}
+        />
+        <div class="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
+          <h3 class="font-display text-lg font-semibold text-fg">
+            {item.role}
+          </h3>
+          <p class="font-mono text-xs text-muted">{item.period}</p>
+        </div>
+        <p class="mt-0.5 text-sm text-accent/90">
+          {item.company}
+          {item.current && (
+            <span class="ml-2 rounded-full border border-accent/30 bg-accent-soft px-2 py-0.5 font-mono text-[0.65rem] uppercase tracking-wider text-accent">
+              {t('labels.current')}
+            </span>
+          )}
+        </p>
+        <ul class="mt-3 space-y-2 text-sm text-muted">
+          {item.highlights.map((h) => (
+            <li class="flex gap-2.5">
+              <span class="mt-[0.55rem] h-1 w-1 shrink-0 rounded-full bg-accent/60" />
+              <span>{h}</span>
+            </li>
+          ))}
+        </ul>
+      </li>
+    ))
+  }
+</ol>

@@ -1,0 +1,49 @@
+---
+title: "ETL when there is no API: patterns that worked for me"
+description: "How to build a reliable pipeline over legacy systems without a public API: extraction, normalization, deduplication and automation."
+lang: en
+date: 2026-06-09
+tags: ["ETL", "Python", "Automation", "Data Engineering"]
+---
+
+Working with legacy systems that don't expose an API is more common than it seems. These are the decisions I keep reusing to make a pipeline **reproducible** instead of a pile of fragile scripts.
+
+## 1. Extract, but isolate access to the system
+
+Extraction (Selenium, scraping, file reading) should live in its own module. If the source changes tomorrow, you change only that module, not the whole pipeline.
+
+```python
+# extract/legacy.py
+def fetch_records() -> list[dict]:
+    ...
+```
+
+## 2. Normalize early and document the rules
+
+Every source has its own format. I normalize to a common schema **before** transforming, and document the quality rules: which field is required, what counts as a duplicate, what gets dropped.
+
+## 3. Deduplicate with a hash
+
+To avoid repeated records across runs, I compute a **stable hash** of the key fields:
+
+```python
+import hashlib, json
+
+def record_hash(record: dict) -> str:
+    payload = json.dumps(record, sort_keys=True, ensure_ascii=False)
+    return hashlib.sha256(payload.encode("utf-8")).hexdigest()
+```
+
+If the hash already exists, the record is skipped or updated depending on the business logic.
+
+## 4. Per-stage logging
+
+A structured per-stage log (extraction, normalization, load) means that when something fails you know **where** it failed and how many records were processed. Without it, debugging is guesswork.
+
+## 5. Orchestrate and version
+
+I run the pipeline on a scheduler (GitHub Actions or cron) and version everything in git. The rule: if it's not in the repo, it doesn't exist.
+
+## Closing
+
+The difference between a script and a pipeline is **repeatability**: isolate the source, normalize with clear rules, deduplicate and keep traceability. With that, the legacy system stops being a problem and becomes just another source.

@@ -1,0 +1,28 @@
+---
+title: "Sistema de gestión + dashboard con +1.1M de registros"
+description: "Plataforma de gestión y analítica con ETL vía API REST, upsert transaccional e idempotencia, y dashboards operativos sobre más de un millón de registros."
+lang: es
+date: 2026-06-01
+stack: ["Python", "PHP", "API REST", "SQL (MariaDB)", "HTMX", "GitHub Actions"]
+featured: true
+order: 3
+---
+
+## Contexto
+
+Proyecto profesional para un **cliente**. Unifica la operación en una plataforma de gestión con dashboards y sincronización automática desde un sistema heredado sin API pública.
+
+## El problema
+
+Los datos estaban dispersos y se consultaban a mano. Además, la sincronización con el sistema de origen generaba duplicados y reprocesos, y no había una vista confiable para el seguimiento.
+
+## La solución
+
+- **Pipeline ETL**: extracción desde Google Drive, PDFs estructurados y una API REST; parser con `pdfplumber`, **deduplicación por hash SHA-256** y orquestación con **GitHub Actions** (ejecución periódica).
+- **Sincronización**: **upsert transaccional** e **idempotencia** contra la base del proyecto, con logging estructurado por etapa.
+- **Modelo de datos**: esquema relacional en MariaDB, normalización, índices y resolución de duplicados históricos.
+- **Dashboard**: indicadores operativos, segmentación geográfica y tarjetas interactivas sobre **+1.1M de registros** (Bootstrap + HTMX, sin librerías externas de charting).
+
+## Resultado
+
+Una plataforma única para gestionar y consultar la operación, con datos confiables, sin duplicados y con reportes que antes se armaban a mano.

@@ -1,0 +1,60 @@
+---
+import { getCollection } from 'astro:content';
+import SectionHeading from '../components/SectionHeading.astro';
+import { formatDate, notePath, useTranslations, type Lang } from '../i18n/utils';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+const notas = (
+  await getCollection('notas', ({ data }) => data.lang === lang && !data.draft)
+).sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+---
+
+<section class="container-page py-16 sm:py-20">
+  <SectionHeading
+    eyebrow={lang === 'es' ? 'Blog técnico' : 'Technical blog'}
+    title={t('notes.title')}
+    lead={t('notes.lead')}
+  />
+
+  {
+    notas.length === 0 ? (
+      <p class="mt-10 text-muted">{t('notes.empty')}</p>
+    ) : (
+      <ul class="mt-10 divide-y divide-border/60 border-y border-border/60">
+        {notas.map((entry) => (
+          <li>
+            <a
+              href={notePath(lang, entry.id.split('/').pop()!)}
+              class="group flex flex-col gap-3 py-6 transition sm:flex-row sm:items-start sm:justify-between sm:gap-8"
+            >
+              <div class="min-w-0">
+                <div class="flex flex-wrap items-center gap-2">
+                  <time datetime={entry.data.date.toISOString()} class="font-mono text-xs text-muted">
+                    {formatDate(entry.data.date, lang)}
+                  </time>
+                  {entry.data.tags.map((tag) => (
+                    <span class="rounded-md border border-border bg-surface-2 px-1.5 py-0.5 font-mono text-[0.62rem] text-muted">
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+                <h2 class="mt-2 font-display text-xl font-semibold text-fg transition group-hover:text-accent">
+                  {entry.data.title}
+                </h2>
+                <p class="mt-1 text-sm text-muted">{entry.data.description}</p>
+              </div>
+              <span class="mt-1 shrink-0 font-mono text-xs uppercase tracking-wider text-accent opacity-0 transition group-hover:opacity-100">
+                {t('notes.readMore')} →
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    )
+  }
+</section>

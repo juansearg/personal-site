@@ -1,0 +1,87 @@
+---
+title: "Cownter: approach and findings"
+description: "From box detection to point-based counting: data, architectures, scene-based splits and why the error concentrates in a few scenes."
+lang: en
+date: 2026-11-07
+tags: ["Deep learning", "Detection", "Satellites", "HerdNet"]
+---
+
+In this work we tackle **counting and classifying livestock** (cows, sheep, guanacos) in high-resolution satellite imagery to **estimate the population**. The journey goes from motivation to point-based counting, with the metrics and findings that surprised me the most.
+
+## Motivation
+
+A concrete use case is Patagonia: because it is free of foot-and-mouth disease **without vaccination**, livestock is not registered as elsewhere in the country and no one knows how many animals there are. Counting and classifying from space makes it possible to **estimate the population** and support animal-health and ecological decisions, on CONAE–IGN imagery (~0.3–0.5 m/px).
+
+## The problem
+
+Exploit the possibility of **counting and classifying livestock in satellite imagery** at high resolution to **estimate the population**: given an image, estimate how many animals there are and of which species. The "human" approach is to detect each animal and count; the difficulties are annotation boxes of ~13 px (the animal is even smaller), **dense herds** and **terrain that looks like animals**.
+
+> To count well, you have to detect well.
+
+## The data
+
+41 scenes (one acquisition = same field/day), **824 images** and **26,833** annotated animals. Chubut and Santa Cruz hold most of them, plus scenes from central Buenos Aires and National Parks. Five species: cow, sheep, horse, guanaco and pig. Scenes are almost single-species and density varies wildly: from feedlots with hundreds of animals to sparse sheep on the steppe.
+
+## Prior work: boxes vs. points
+
+- **SENASA 2025 (boxes)**: Faster R-CNN with transfer learning from COCO and post-processing (container suppression, feasible area, max score). It improved MAE from 4.30 to 3.77 on a cow sample, but the limit was **false positives where there are no animals**.
+- **HerdNet (points)**: one animal = one point; the count is the number of local maxima of a heatmap. It avoids the overlapping-box problem in dense groups (FIDT, LMDS, stitcher).
+
+## Architectures
+
+I tried two families:
+
+- **Box detector**: Faster R-CNN (ResNet-50 + FPN, ~43.7M parameters).
+- **Point-based counter**: HerdNet with a DLA-34 backbone (~18M), `loc_head` (1-channel heatmap, sigmoid) + `cls_head` (species). The **count is species-agnostic**: it comes from the heatmap, not from classification.
+
+My attempt to improve the box detector (augmentation, background negatives, super-resolution) did not generalize on test. For small, dense objects, boxes hit a ceiling; that is why we moved to point-based **counting**.
+
+## Splits and metrics
+
+The key methodological decision was the **scene-based split**: all images from the same scene land together in train, dev or test. If the same field appears in train and test, the model "cheats". Stratification was solved with a local search that balances the image and class proportions (and regions in k-fold).
+
+For counting: MAE (mean absolute error), **MedAE** (the typical error, robust to outliers), MAPE, SMAPE and m (proportionality). F1 measures **where** we detect, not **how many** we count: for counting, the queen metric is MAE.
+
+## Methodology and training
+
+- **Patching**: each image is split into **512×512** windows with **128 overlap**; an animal enters a patch if its **center** falls inside.
+- **From boxes to points**: the center of each box is reused as a point (`image, x, y, class`).
+- **Training**: Adam, linear scheduler (3e-4 → 3e-6), 100 epochs; checkpoint selected by **MAE** (EMA-smoothed), not F1.
+- **k-fold** (5 folds, by scene) to measure robustness; `dev` evaluated with the same *stitcher* as test.
+- **Azure ML**: training as **command jobs** (Docker image on GHCR, T4 cluster `Standard_NC4as_T4_v3`, dataset on Blob and checkpoints with resume), with the YAMLs versioned under `docker/aml/`. That let me run k-fold, grids and smoke tests without a local GPU.
+
+## Results
+
+The final model (HerdNet 512/128) reached **MAE 12.9** (MedAE 3) on test and **16.9 ± 2.7** under scene-based k-fold. The 512/128 patch improved on the 1024 baseline (test MAE 12.94 vs. 13.53; MedAE 3 vs. 5) because it removes padding and adds samples; it does not solve dense groups. But the average hides a lot: dev and test are not directly comparable because of scene composition. `Gobernador Gregores`, a dense cluster, is almost half of dev's ground truth and sinks its MAE; without that scene, dev is better than test.
+
+## Two failure modes
+
+1. **Dense groups → under-detection** (low recall): the heatmap does not cover the cluster.
+2. **Terrain false positives** (shrubs, rocks, patches) → over-detection.
+
+The error is **concentrated in a few scenes**; in typical ones, the median error is around 5 animals.
+
+## Examples
+
+- **Good case**: `Gastre`, GT 18 → 17 detected (error 1); in typical scenes the median error is around 5 animals.
+- **Density failure**: `Gobernador Gregores`, 1154 → 154 (recall 0.12): the heatmap does not cover the cluster.
+- **Terrain failure**: `28 de Noviembre`, 8 → 97: the model fires on shrubs and rocks.
+
+## Generalization
+
+I trained a Chubut specialist and compared it with the general model on the same test: **the general model wins** (MAE 10.1 vs. 16.4). With this data, more diversity beats specialization. Future work is per-region fine-tuning **with more data**, and annotating regions without data.
+
+## Future work
+
+- Background negatives (hard-negative mining) for terrain false positives.
+- More resolution / patch size to separate dense groups.
+- Species classification (ResNet-50) as a second stage and comparison.
+- More data and scene-based validation.
+
+## Conclusions
+
+- A **point-based** counter for livestock on high-resolution satellites, with species-agnostic counting.
+- The **limit of counting is detection**: dense groups and terrain false positives.
+- Choosing the model by the **target metric** (MAE) changed the result by half.
+
+> Full presentation: [From binary to multiclass counting (PDF)](/presentaciones/cownter-enecd-2026.pdf).

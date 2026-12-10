@@ -1,0 +1,34 @@
+---
+title: "Cownter: detección y conteo de ganado en imágenes satelitales"
+description: "Tesis de licenciatura (ENECD 2026): de la detección por cajas al conteo point-based con deep learning sobre imágenes satelitales de alta resolución."
+lang: es
+date: 2026-11-07
+stack: ["PyTorch", "Faster R-CNN", "HerdNet", "DLA-34", "Azure ML", "Docker", "COCO"]
+featured: true
+order: 1
+pdf: "/presentaciones/cownter-enecd-2026.pdf"
+pdfLabel: "Ver presentación (ENECD 2026)"
+---
+
+## El problema
+
+Explorar la posibilidad de **contar y clasificar ganado en imágenes satelitales** de alta resolución para **estimar la población** (Pleiades / Pleiades NEO, ~0.3–0.5 m/px).
+
+## Enfoque
+
+- **Detección por cajas** con Faster R-CNN (ResNet-50 FPN, transfer learning desde COCO) y post-procesamiento: supresión de contenedores, área factible y score máximo.
+- Salto a **conteo point-based** con **HerdNet**: un animal = un punto; el conteo es el número de máximos locales de un mapa de calor (FIDT + LMDS + stitcher).
+- **Split por escena** (sin fuga de campos entre train y test) y métricas de conteo (MAE, MedAE, MAPE) además de F1 de detección.
+
+## Entrenamiento en Azure ML
+
+El entrenamiento corre como **command jobs de Azure Machine Learning**: imagen Docker en GHCR, clúster **T4** (`Standard_NC4as_T4_v3`, min 0 / max 1), dataset de entrada en **Blob** y checkpoints en un output persistente con **resume** ante preempción. Los jobs están versionados como YAML en `docker/aml/` y se lanzan con `az ml job create` / `submit.sh`, lo que permitió correr **k-fold**, grids y smoke tests sin infraestructura GPU local.
+
+## Datos
+
+41 escenas, **824 imágenes**, **26.833 animales** anotados y 5 especies (vaca, oveja, caballo, guanaco, chancho), en varias regiones de la Patagonia y la Pampa.
+
+## Resultado
+
+El contador point-based (parche 512/128) alcanzó **MAE 12.9** (MedAE 3) en test y **16.9 ± 2.7** en validación k-fold por escena. El error se concentra en pocas escenas: **grupos densos** (sub-detección) y **falsos positivos de terreno** (sobre-detección). Trabajo presentado en el **1° Encuentro Nacional de Estudiantes de Ciencia de Datos (ENECD 2026)**.
+El proyecto continua en desarrollo.

@@ -1,0 +1,197 @@
+---
+import { getCollection } from 'astro:content';
+import SectionHeading from '../components/SectionHeading.astro';
+import ExperienceTimeline from '../components/ExperienceTimeline.astro';
+import SkillGrid from '../components/SkillGrid.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import ContactLinks from '../components/ContactLinks.astro';
+import { getPerfil } from '../lib/perfil';
+import {
+  formatDate,
+  projectPath,
+  route,
+  useTranslations,
+  type Lang,
+} from '../i18n/utils';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const perfil = getPerfil(lang);
+
+const featured = (
+  await getCollection(
+    'proyectos',
+    ({ data }) => data.lang === lang && !data.draft && data.featured
+  )
+).sort((a, b) => a.data.order - b.data.order);
+---
+
+<!-- Hero -->
+<section class="relative overflow-hidden">
+  <div
+    class="pointer-events-none absolute inset-0 -z-10 opacity-70"
+    style="background: radial-gradient(60% 50% at 50% 0%, var(--accent-soft), transparent 70%);"
+  >
+  </div>
+  <div class="container-page py-20 sm:py-28">
+    <p class="inline-flex items-center gap-2 font-mono text-[0.7rem] uppercase tracking-[0.22em] text-accent">
+      <span class="relative flex h-2 w-2">
+        <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-60"></span>
+        <span class="relative inline-flex h-2 w-2 rounded-full bg-accent"></span>
+      </span>
+      {t('hero.available')}
+    </p>
+
+    <h1 class="mt-6 max-w-4xl font-display text-4xl font-semibold leading-[1.05] tracking-tight text-fg sm:text-6xl">
+      {perfil.name}
+    </h1>
+    <p class="mt-4 font-display text-xl text-accent sm:text-2xl">
+      {perfil.roles.join(' · ')}
+    </p>
+    <p class="mt-6 max-w-2xl text-lg text-muted">{perfil.tagline}</p>
+
+    <div class="mt-8 flex flex-wrap items-center gap-3">
+      <a
+        href={route('projects', lang)}
+        class="inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-accent-fg transition hover:opacity-90"
+      >
+        {t('hero.ctaProjects')}
+        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+      </a>
+      <a
+        href={route('cv', lang)}
+        class="inline-flex items-center gap-2 rounded-full border border-border bg-surface/60 px-5 py-2.5 text-sm font-medium text-fg transition hover:border-accent/50 hover:text-accent"
+      >
+        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"></path></svg>
+        {t('hero.ctaCv')}
+      </a>
+      <span class="font-mono text-xs text-muted">{perfil.location}</span>
+    </div>
+  </div>
+</section>
+
+<!-- Stats -->
+<section class="border-y border-border/60 bg-surface/30">
+  <div class="container-page grid grid-cols-2 gap-x-6 gap-y-6 py-8 sm:grid-cols-4">
+    {
+      perfil.stats.map((stat) => (
+        <div>
+          <p class="font-display text-2xl font-semibold text-fg sm:text-3xl">
+            {stat.value}
+          </p>
+          <p class="mt-1 font-mono text-[0.7rem] uppercase tracking-wider text-muted">
+            {stat.label}
+          </p>
+        </div>
+      ))
+    }
+  </div>
+</section>
+
+<!-- Experiencia -->
+<section class="container-page py-16 sm:py-20">
+  <SectionHeading
+    eyebrow="01 — Trayectoria"
+    title={t('home.experienceTitle')}
+    lead={t('home.experienceLead')}
+  />
+  <div class="mt-10 max-w-3xl">
+    <ExperienceTimeline items={perfil.experience.slice(0, 3)} lang={lang} />
+  </div>
+  <a href={route('about', lang)} class="mt-8 inline-flex items-center gap-2 text-sm font-medium text-accent hover:underline">
+    {lang === 'es' ? 'Ver trayectoria completa' : 'See full experience'}
+    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+  </a>
+</section>
+
+<!-- Skills -->
+<section class="border-t border-border/60 bg-surface/20">
+  <div class="container-page py-16 sm:py-20">
+    <SectionHeading
+      eyebrow="02 — Herramientas"
+      title={t('home.skillsTitle')}
+      lead={t('home.skillsLead')}
+    />
+    <div class="mt-10">
+      <SkillGrid groups={perfil.skills} />
+    </div>
+  </div>
+</section>
+
+<!-- Proyectos -->
+<section class="container-page py-16 sm:py-20">
+  <div class="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+    <SectionHeading
+      eyebrow="03 — Casos"
+      title={t('home.projectsTitle')}
+      lead={t('home.projectsLead')}
+    />
+    <a href={route('projects', lang)} class="shrink-0 font-mono text-xs uppercase tracking-wider text-accent hover:underline">
+      {t('home.viewAllProjects')} →
+    </a>
+  </div>
+  <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+    {
+      featured.map((entry) => (
+        <ProjectCard
+          title={entry.data.title}
+          description={entry.data.description}
+          stack={entry.data.stack}
+          date={formatDate(entry.data.date, lang)}
+          href={projectPath(lang, entry.id.split('/').pop()!)}
+          featured={entry.data.featured}
+        />
+      ))
+    }
+  </div>
+</section>
+
+<!-- Charlas -->
+<section class="border-t border-border/60 bg-surface/20">
+  <div class="container-page py-16 sm:py-20">
+    <SectionHeading
+      eyebrow="04 — Comunidad"
+      title={t('home.talksTitle')}
+      lead={t('home.talksLead')}
+    />
+    <div class="mt-10 grid gap-5 md:grid-cols-2">
+      {
+        perfil.talks.map((talk) => (
+          <a
+            href={talk.link}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="group flex flex-col rounded-2xl border border-border bg-surface/50 p-6 transition hover:border-accent/40 hover:bg-surface"
+          >
+            <p class="font-mono text-[0.7rem] uppercase tracking-wider text-accent">
+              {talk.event}
+            </p>
+            <h3 class="mt-2 font-display text-lg font-semibold text-fg group-hover:text-accent">
+              {talk.title}
+            </h3>
+            <p class="mt-2 text-sm text-muted">{talk.detail}</p>
+            <p class="mt-4 font-mono text-xs text-muted">
+              {talk.place} · {talk.organizer}
+            </p>
+          </a>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<!-- Contacto -->
+<section class="container-page py-16 sm:py-24">
+  <div class="rounded-3xl border border-border bg-surface/40 p-8 sm:p-12">
+    <h2 class="max-w-2xl font-display text-3xl font-semibold tracking-tight text-fg sm:text-4xl">
+      {t('home.contactTitle')}
+    </h2>
+    <p class="mt-3 max-w-xl text-muted">{t('home.contactLead')}</p>
+    <div class="mt-8">
+      <ContactLinks lang={lang} contact={perfil.contact} />
+    </div>
+  </div>
+</section>

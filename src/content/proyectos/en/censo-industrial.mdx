@@ -1,0 +1,38 @@
+---
+title: "Industrial census: municipal survey platform"
+description: "Web system to survey the industrial park of a municipality in Buenos Aires Province, with a multi-district model and containerized deployment."
+lang: en
+date: 2026-10-15
+stack: ["PHP 8.4", "Symfony 7", "MariaDB", "Nginx", "Docker/Podman", "HTMX", "Leaflet"]
+featured: true
+order: 2
+---
+
+## Context
+
+Independent consulting project for a **municipality in Buenos Aires Province**: publish the industrial park information (companies and localities) with georeferencing and maps, plus a backoffice to keep the data up to date.
+
+## The problem
+
+The municipality needed to **publish** the industry information with **georeferencing and maps**, and to have a **backoffice tool** to keep the data current, register new companies and **export reports**. The original database was designed for a single municipality: reusing it for another district meant duplicating the whole system.
+
+## The solution
+
+- **Multi-district model**: a `Distrito` entity and the hierarchy Province → District → Locality → Company; the active district is set through configuration (`.env`) without duplicating code.
+- **Stack**: PHP 8.4 + Symfony 7, MariaDB 11.4 and Nginx; frontend with Twig + Bootstrap + Tailwind and **HTMX** for interactions without a JavaScript build step.
+- **Maps**: OpenStreetMap + Leaflet, no API key or license costs.
+- **Deployment**: containers (Docker/Podman) with Nginx + PHP-FPM, TLS via Certbot and per-environment secrets.
+
+## Outcome
+
+A platform reusable by different municipalities, with a single data model, maps, a backoffice for new records and reports, and server-side forms that are easy to maintain.
+
+<figure class="mt-8">
+  <img src="/censo/mapa.jpg" alt="Interactive industrial map with clusters by sector" class="w-full rounded-xl border border-border" />
+  <figcaption class="mt-2 text-xs text-muted">Interactive industrial map: companies grouped by sector (synthetic data).</figcaption>
+</figure>
+
+<figure class="mt-8">
+  <img src="/censo/buscador-filtros.jpg" alt="Directory search and filters" class="w-full rounded-xl border border-border" />
+  <figcaption class="mt-2 text-xs text-muted">Directory search and filters (synthetic data).</figcaption>
+</figure>

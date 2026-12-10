@@ -1,0 +1,39 @@
+---
+title: "Georeferencing linear infrastructure: from Excel to interactive Python maps"
+description: "How to turn chainages (km) on .geojson lines into coordinates and build geospatial dashboards with Folium and GeoPandas, with no license dependencies."
+lang: en
+date: 2025-05-30
+tags: ["GIS", "Python", "GeoPandas", "Folium", "Power BI"]
+---
+
+In linear infrastructure (rail, roads, pipelines) data often comes as **chainages**: "the point is at km 42.3 of branch X". The problem is that mapping needs **lat/lon**, not kilometers.
+
+## The problem
+
+Operational systems report positions by chainage, but visualization tools expect coordinates. Converting that by hand is slow, error-prone and does not scale to hundreds of points.
+
+## First approach: Excel + .geojson
+
+I built a Python script that:
+
+- takes an **Excel** file with intermediate points (chainage in km) and the branch name;
+- walks the linear **`.geojson`** files and finds the matching geographic location by **linear interpolation** along the geometry;
+- returns an Excel file ready for Power BI with the IconMap visual.
+
+The project is open at [juansearg/progresivas_a_coordenadas](https://github.com/juansearg/progresivas_a_coordenadas) and works for rail lines, roads or any linear infrastructure without branches.
+
+## Moving to pure Python
+
+Power BI is powerful but has limits: licenses, visual types and environment lock-in. With **Folium + GeoPandas** the whole geospatial dashboard can be built in Python:
+
+- an interactive base map with the full network;
+- data loading from `.geojson` plus the interpolation logic;
+- an **open-source** solution, runnable locally or publishable on the web, with no license costs.
+
+## What I learned
+
+- The key is to **interpolate along the accumulated distance** of the geometry, respecting the branch direction.
+- It pays to **separate data from logic**: the `.geojson` is the source, and the script only resolves the location.
+- Open source is not "less professional": it is **control** over the tool and zero license barriers.
+
+This work is the geospatial foundation of the [Operational Intelligence Platform](/en/projects/plataforma-inteligencia-operativa/), where the network and works are explored interactively.

@@ -1,0 +1,41 @@
+---
+title: "SARIMA vs XGBoost for forecasting: when to use each"
+description: "Two time-series approaches with different strengths. A practical guide to choosing based on the problem and the data."
+lang: en
+date: 2026-10-15
+tags: ["Forecasting", "SARIMA", "XGBoost", "Time series"]
+---
+
+In forecasting I usually compare a **statistical** model (SARIMA) against a **machine learning** one (XGBoost). There is no universal winner: it depends on the series and the context. Here is how I decide.
+
+## SARIMA: when there is clear temporal structure
+
+SARIMA explicitly models **trend and seasonality** and works well with relatively regular series:
+
+- Little data or short series.
+- Strong, stable seasonality (monthly, weekly).
+- You need **confidence intervals** and interpretability.
+
+The downside: it's rigid. If the series changes regime or depends on many external variables, it falls short.
+
+## XGBoost: when there are features and complex relationships
+
+XGBoost treats forecasting as a supervised regression problem. It shines when:
+
+- There are **many explanatory variables** (price, weather, calendar, lags).
+- **Non-linear** relationships and interactions.
+- Multiple series that can be combined.
+
+The downside: you must **build lags and features** carefully, and it doesn't extrapolate well beyond the observed range.
+
+## How I choose in practice
+
+1. Start with a simple **baseline** (seasonal naive) to know what "good" means.
+2. Try SARIMA if the series is regular and short.
+3. Try XGBoost if you have external features and enough data.
+4. Compare with **temporal validation** (never random) and the same metrics.
+5. If it helps, combine both (ensemble).
+
+## Closing
+
+The question isn't "which is better" but "what structure does my problem have". Regular, short series → SARIMA. Rich features and non-linearity → XGBoost. And always, an honest baseline so you don't fool yourself.

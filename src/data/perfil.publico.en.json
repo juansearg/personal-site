@@ -1,0 +1,178 @@
+{
+  "name": "Juan Sebastián Carrizo",
+  "role": "Data Scientist",
+  "roles": ["Data Scientist", "Data Engineer", "ML Engineer"],
+  "tagline": "Predictive models, ETL pipelines and dashboards that turn operational data into decisions.",
+  "location": "Buenos Aires, Argentina",
+  "availability": "Open to opportunities",
+  "contact": {
+    "email": "juansearg@gmail.com",
+    "linkedin": "https://linkedin.com/in/juan-sebastian-carrizo",
+    "github": "https://github.com/juansearg"
+  },
+  "summary": "Data Scientist experienced in predictive models (classification, regression, forecasting and clustering), ETL pipelines and dashboards. I work with Python, SQL, scikit-learn, XGBoost and Power BI, integrating heterogeneous sources and automating processes. Final-year Data Science student.",
+  "stats": [
+    { "value": "+1.1M", "label": "records integrated" },
+    { "value": "+15,000", "label": "assets managed" },
+    { "value": "3 days → hours", "label": "reporting time" },
+    { "value": "5+", "label": "sources unified" }
+  ],
+  "experience": [
+    {
+      "role": "Data Science Consultant",
+      "company": "Independent",
+      "period": "Feb 2026 – Present",
+      "current": true,
+      "location": "Remote",
+      "highlights": [
+        "Automated ETL pipeline integrating Google Drive API, structured PDFs and a REST API; orchestrated with GitHub Actions, per-stage logging and SHA-256 deduplication.",
+        "Analytics dashboard with 1.1M+ records via REST API, transactional upsert, idempotency and geographic segmentation.",
+        "Web directory of industry contacts with geospatial data and an integrated backoffice panel."
+      ]
+    },
+    {
+      "role": "Data & Statistics Supervisor",
+      "company": "Trenes Argentinos Operaciones",
+      "period": "Sep 2024 – Feb 2026",
+      "current": false,
+      "highlights": [
+        "Led the rollout of the maintenance management system and the data migration of 15,000+ critical assets.",
+        "Automated Power BI dashboards integrating 5+ sources (SAP-MM HANA, operational databases and spreadsheets), cutting report generation from 3 days to hours.",
+        "Designed the data schema and KPIs of the maintenance plan reported to management and regulators.",
+        "Designed the ingestion and transformation architecture of the Operational Intelligence Platform (reports, geospatial maps and operational metrics)."
+      ]
+    },
+    {
+      "role": "Senior Data Analyst",
+      "company": "Trenes Argentinos Operaciones",
+      "period": "Aug 2021 – Aug 2024",
+      "current": false,
+      "highlights": [
+        "Cut query time from 2 days to hours with Python ETL pipelines (Selenium, pandas) over legacy systems without a public API.",
+        "Built analyses and Python automations for operational data processing and report generation.",
+        "Implemented cleaning, validation and normalization of geospatial data."
+      ]
+    },
+    {
+      "role": "Telecommunications Technician",
+      "company": "Trenes Argentinos Operaciones",
+      "period": "Apr 2015 – Jul 2021",
+      "current": false,
+      "highlights": [
+        "Technician specialized in signaling and telecommunications maintenance (railway technology)."
+      ]
+    },
+    {
+      "role": "Electronics Technician",
+      "company": "Megatech S.A.",
+      "period": "Nov 2012 – Mar 2015",
+      "current": false,
+      "highlights": [
+        "Led the computer repair team for Acer, managing ticket assignment, quality reports and service efficiency metrics."
+      ]
+    }
+  ],
+  "education": [
+    {
+      "title": "BSc in Data Science",
+      "institution": "Universidad Nacional Guillermo Brown",
+      "period": "2023 – 2027 (in progress, final year)",
+      "detail": "Thesis: livestock detection and counting in satellite imagery with deep learning (transfer learning, ResNet)."
+    },
+    {
+      "title": "Professional Certificate in Data Skills Descriptive Analytics",
+      "institution": "ITBA Executive Education",
+      "period": "2022",
+      "detail": "Power BI, Python, data modeling and visualization.",
+      "link": "https://certtun.vottun.com/badgedetail?id=c0618c07-dd5a-4eac-a6df-e987bde1d413"
+    },
+    {
+      "title": "Data Science / Data Analytics Track",
+      "institution": "IALAB UBA · Argentina Programa 4.0",
+      "period": "2023",
+      "detail": "Data science and analytics training with IALAB instructors (UBA School of Law).",
+      "link": "https://www.ialab.com.ar/"
+    },
+    {
+      "title": "How to Become a CDO",
+      "institution": "Data Training · Pablo Mlynkiewicz",
+      "period": "2024",
+      "detail": "The Chief Data Officer role, data governance and leading data teams.",
+      "link": "https://linkedin.com/in/pabloadrianmlynkiewicz"
+    },
+    {
+      "title": "Introduction to Data Training",
+      "institution": "Argentina Programa",
+      "period": "2023",
+      "detail": "Foundations of data and programming."
+    },
+    {
+      "title": "Electronic Engineering",
+      "institution": "Universidad de Buenos Aires",
+      "period": "2006 – 2014 (incomplete)"
+    },
+    {
+      "title": "Electronics Technician",
+      "institution": "EET N°2 San Vicente",
+      "period": "2003 – 2005"
+    }
+  ],
+  "skills": [
+    {
+      "group": "Machine Learning",
+      "items": ["scikit-learn", "XGBoost", "Forecasting (SARIMA)", "Clustering (K-Means)", "Feature engineering", "Cross-validation"]
+    },
+    {
+      "group": "Deep Learning",
+      "items": ["ResNet / CNN", "GANs", "OpenCV", "YOLO", "TensorFlow", "PyTorch"]
+    },
+    {
+      "group": "Python & SQL",
+      "items": ["pandas", "numpy", "Advanced SQL", "PostgreSQL", "MySQL / MariaDB", "Selenium"]
+    },
+    {
+      "group": "Data Engineering",
+      "items": ["ETL", "REST APIs", "Git / GitHub Actions", "Docker", "Linux", "Automation"]
+    },
+    {
+      "group": "BI & Visualization",
+      "items": ["Power BI (DAX, Power Query)", "Streamlit", "KPIs", "Dashboards", "Executive reporting"]
+    },
+    {
+      "group": "Cloud & DevOps",
+      "items": ["AWS (learning)", "GCP (learning)", "Azure ML", "Docker", "CI/CD"]
+    },
+    {
+      "group": "Geospatial",
+      "items": ["GeoPandas", "Folium", "GeoJSON", "Topological processing"]
+    },
+    {
+      "group": "Applied AI",
+      "items": ["LLM APIs (Claude, OpenAI, DeepSeek, Gemini)", "Prompt Engineering", "AI-assisted development"]
+    }
+  ],
+  "talks": [
+    {
+      "title": "From binary to multiclass counting: livestock estimation in satellite imagery with deep learning",
+      "event": "1st National Meeting of Data Science Students (ENECD 2026)",
+      "organizer": "DATA SAM / UNSAM",
+      "place": "San Martín, Buenos Aires",
+      "role": "Speaker",
+      "link": "https://datasam.com.ar/encuentro-datos-2026",
+      "detail": "Thesis work (advisor Dr. Juan Domingo González, UBA–UNaB). Detection and counting of cows, sheep and guanacos with transfer learning and evaluation metrics."
+    },
+    {
+      "title": "1st Last-Mile Hackathon",
+      "event": "2nd Logistics & Transport Congress",
+      "organizer": "AECA",
+      "place": "UNaB Campus, Burzaco",
+      "role": "Participant",
+      "link": "https://correos.org.ar/hackathon",
+      "detail": "Logistics and transport challenges in teams."
+    }
+  ],
+  "languages": [
+    { "language": "Spanish", "level": "Native" },
+    { "language": "English", "level": "Upper Intermediate (B2)" }
+  ]
+}

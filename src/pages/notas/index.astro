@@ -1,0 +1,14 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import NotesList from '../../views/NotesList.astro';
+---
+
+<BaseLayout
+  lang="es"
+  title="Notas"
+  description="Apuntes técnicos sobre datos, ingeniería y machine learning."
+  altPath="/en/notes/"
+  current="notes"
+>
+  <NotesList lang="es" />
+</BaseLayout>

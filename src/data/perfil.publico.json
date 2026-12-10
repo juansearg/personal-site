@@ -1,0 +1,178 @@
+{
+  "name": "Juan Sebastián Carrizo",
+  "role": "Data Scientist",
+  "roles": ["Data Scientist", "Data Engineer", "ML Engineer"],
+  "tagline": "Modelos predictivos, pipelines ETL y dashboards que convierten datos operativos en decisiones.",
+  "location": "Buenos Aires, Argentina",
+  "availability": "Abierto a oportunidades",
+  "contact": {
+    "email": "juansearg@gmail.com",
+    "linkedin": "https://linkedin.com/in/juan-sebastian-carrizo",
+    "github": "https://github.com/juansearg"
+  },
+  "summary": "Data Scientist con experiencia en modelos predictivos (clasificación, regresión, forecasting y clustering), pipelines ETL y dashboards. Trabajo con Python, SQL, scikit-learn, XGBoost y Power BI, integrando fuentes heterogéneas y automatizando procesos. Estudiante avanzado de la Licenciatura en Ciencia de Datos.",
+  "stats": [
+    { "value": "+1.1M", "label": "registros integrados" },
+    { "value": "+15.000", "label": "activos gestionados" },
+    { "value": "3 días → horas", "label": "tiempo de reportes" },
+    { "value": "5+", "label": "fuentes unificadas" }
+  ],
+  "experience": [
+    {
+      "role": "Consultor en Ciencia de Datos",
+      "company": "Independiente",
+      "period": "Feb 2026 – Presente",
+      "current": true,
+      "location": "Remoto",
+      "highlights": [
+        "Pipeline ETL automatizado integrando Google Drive API, PDFs estructurados y API REST; orquestación con GitHub Actions, logging por etapa y deduplicación con SHA-256.",
+        "Dashboard analítico con +1.1M registros vía API REST, upsert transaccional, idempotencia y segmentación geográfica.",
+        "Directorio web de contactos de industrias con datos geoespaciales, panel de backoffice integrado."
+      ]
+    },
+    {
+      "role": "Supervisor de Datos y Estadística",
+      "company": "Trenes Argentinos Operaciones",
+      "period": "Sep 2024 – Feb 2026",
+      "current": false,
+      "highlights": [
+        "Lideré la implementación del sistema de gestión de mantenimiento y la migración de +15.000 activos críticos.",
+        "Automaticé tableros en Power BI integrando 5+ fuentes (SAP-MM HANA, bases operativas y planillas), reduciendo la generación de reportes de 3 días a horas.",
+        "Diseñé el esquema de datos y los KPIs del plan de mantenimiento reportados a dirección y entes reguladores.",
+        "Diseñé la arquitectura de ingesta y transformación de la Plataforma de Inteligencia Operativa (reportes, mapas geoespaciales y métricas operativas)."
+      ]
+    },
+    {
+      "role": "Analista de Datos Senior",
+      "company": "Trenes Argentinos Operaciones",
+      "period": "Ago 2021 – Ago 2024",
+      "current": false,
+      "highlights": [
+        "Reduje el tiempo de consulta de 2 días a horas con pipelines ETL en Python (Selenium, pandas) sobre sistemas heredados sin API pública.",
+        "Desarrollé análisis y automatizaciones en Python para el procesamiento de datos operativos y la generación de reportes.",
+        "Implementé procesos de limpieza, validación y normalización de datos geoespaciales"
+      ]
+    },
+    {
+      "role": "Técnico en Telecomunicaciones",
+      "company": "Trenes Argentinos Operaciones",
+      "period": "Abr 2015 – Jul 2021",
+      "current": false,
+      "highlights": [
+        "Técnico especializado en mantenimiento de señalamiento y telecomunicaciones (Tecnología Ferroviaria)."
+      ]
+    },
+    {
+      "role": "Técnico Electrónico",
+      "company": "Megatech S.A.",
+      "period": "Nov 2012 – Mar 2015",
+      "current": false,
+      "highlights": [
+        "Lideré el equipo de reparación de productos informáticos para Acer, gestionando asignación de tickets, reportes de calidad y métricas de eficiencia del servicio técnico."
+      ]
+    }
+  ],
+  "education": [
+    {
+      "title": "Licenciatura en Ciencia de Datos",
+      "institution": "Universidad Nacional Guillermo Brown",
+      "period": "2023 – 2027 (en curso, último año)",
+      "detail": "Tesis: detección y conteo de ganado en imágenes satelitales con deep learning (transfer learning, ResNet)."
+    },
+    {
+      "title": "Certificación Profesional en Data Skills Descriptive Analytics",
+      "institution": "ITBA Educación Ejecutiva",
+      "period": "2022",
+      "detail": "Power BI, Python, modelado y visualización de datos.",
+      "link": "https://certtun.vottun.com/badgedetail?id=c0618c07-dd5a-4eac-a6df-e987bde1d413"
+    },
+    {
+      "title": "Trayecto Data Science / Data Analytics",
+      "institution": "IALAB UBA · Argentina Programa 4.0",
+      "period": "2023",
+      "detail": "Formación en ciencia de datos y analítica con docentes del IALAB (Facultad de Derecho, UBA).",
+      "link": "https://www.ialab.com.ar/"
+    },
+    {
+      "title": "Cómo llegar a ser CDO",
+      "institution": "Formación en Data · Pablo Mlynkiewicz",
+      "period": "2024",
+      "detail": "Rol del Chief Data Officer, gobierno de datos y liderazgo de equipos de datos.",
+      "link": "https://linkedin.com/in/pabloadrianmlynkiewicz"
+    },
+    {
+      "title": "Introducción a la Formación en Datos",
+      "institution": "Argentina Programa",
+      "period": "2023",
+      "detail": "Fundamentos de datos y programación."
+    },
+    {
+      "title": "Ingeniería Electrónica",
+      "institution": "Universidad de Buenos Aires",
+      "period": "2006 – 2014 (cursada incompleta)"
+    },
+    {
+      "title": "Técnico Electrónico",
+      "institution": "EET N°2 San Vicente",
+      "period": "2003 – 2005"
+    }
+  ],
+  "skills": [
+    {
+      "group": "Machine Learning",
+      "items": ["scikit-learn", "XGBoost", "Forecasting (SARIMA)", "Clustering (K-Means)", "Feature engineering", "Validación cruzada"]
+    },
+    {
+      "group": "Deep Learning",
+      "items": ["ResNet / CNN", "GANs", "OpenCV", "YOLO", "TensorFlow", "PyTorch"]
+    },
+    {
+      "group": "Python & SQL",
+      "items": ["pandas", "numpy", "SQL avanzado", "PostgreSQL", "MySQL / MariaDB", "Selenium"]
+    },
+    {
+      "group": "Data Engineering",
+      "items": ["ETL", "APIs REST", "Git / GitHub Actions", "Docker", "Linux", "Automatización"]
+    },
+    {
+      "group": "BI & Visualización",
+      "items": ["Power BI (DAX, Power Query)", "Streamlit", "KPIs", "Dashboards", "Reporting ejecutivo"]
+    },
+    {
+      "group": "Cloud & DevOps",
+      "items": ["AWS (en aprendizaje)", "GCP (en aprendizaje)", "Azure ML", "Docker", "CI/CD"]
+    },
+    {
+      "group": "Geoespacial",
+      "items": ["GeoPandas", "Folium", "GeoJSON", "Procesamiento topológico"]
+    },
+    {
+      "group": "IA aplicada",
+      "items": ["APIs de LLM (Claude, OpenAI, DeepSeek, Gemini)", "Prompt Engineering", "AI-assisted development"]
+    }
+  ],
+  "talks": [
+    {
+      "title": "Del conteo binario al multiclase: estimación de ganado en imágenes satelitales con deep learning",
+      "event": "1° Encuentro Nacional de Estudiantes de Ciencia de Datos (ENECD 2026)",
+      "organizer": "DATA SAM / UNSAM",
+      "place": "San Martín, Buenos Aires",
+      "role": "Expositor",
+      "link": "https://datasam.com.ar/encuentro-datos-2026",
+      "detail": "Trabajo de tesis (tutor Dr. Juan Domingo González, UBA–UNaB). Detección y conteo de vacas, ovejas y guanacos con transfer learning y métricas de evaluación."
+    },
+    {
+      "title": "1° Hackatón de Última Milla",
+      "event": "2° Congreso de Logística y Transporte",
+      "organizer": "AECA",
+      "place": "Campus UNaB, Burzaco",
+      "role": "Participante",
+      "link": "https://correos.org.ar/hackathon",
+      "detail": "Desafíos de logística y transporte en equipo."
+    }
+  ],
+  "languages": [
+    { "language": "Español", "level": "Nativo" },
+    { "language": "Inglés", "level": "Upper Intermediate (B2)" }
+  ]
+}

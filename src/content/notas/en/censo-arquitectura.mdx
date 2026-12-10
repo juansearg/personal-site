@@ -1,0 +1,47 @@
+---
+title: "Industrial census: multi-district architecture in containers"
+description: "How to turn a single-municipality system into a multi-district platform with PHP/Symfony, MariaDB and containers, without duplicating code."
+lang: en
+date: 2026-10-15
+tags: ["Architecture", "PHP", "Symfony", "Docker"]
+---
+
+## The starting point
+
+During my time as an **independent consultant**, a municipality in Buenos Aires Province asked us for a **web platform** to publish the industrial park information with **georeferencing and maps**, plus a **backoffice tool** to keep the data up to date, register new companies and export reports.
+
+The original system was modeled for **a single municipality**: reusing it for another district meant duplicating the whole system.
+
+## The decision: model the district
+
+The fix was to introduce a **Distrito** entity and a clear hierarchy:
+
+```
+Province → District → Locality → Company
+```
+
+The active district is set through **configuration** (`.env`), so the same code serves several municipalities without branches or copies. Every company and locality belongs to a district.
+
+## Stack
+
+- **PHP 8.4 + Symfony 7**: server-side forms, no API platform or mobile app.
+- **MariaDB 11.4** with Doctrine ORM.
+- **Nginx + PHP-FPM**.
+- **Twig + Bootstrap + Tailwind**, with **HTMX** for interactions without a JavaScript build.
+- **Leaflet + OpenStreetMap** for maps, with no API key or licenses.
+
+## Containers and deployment
+
+- Container stack (**Docker/Podman**): Nginx, PHP-FPM and MariaDB on an internal network.
+- The database port is **not exposed**; only 80/443.
+- **TLS via Certbot** (webroot) with automatic renewal.
+- **Per-environment secrets** (`APP_SECRET`, DB passwords); no versioned secrets.
+- Controlled migrations and seeds; the district as an environment variable.
+
+## Why HTMX
+
+For a monolith with forms, HTMX handles interactions (filters, pagination, partial updates) without adding an SPA or a build step. Less surface and easier to maintain.
+
+## Closing
+
+The multi-district + container architecture turns a single-municipality system into a **reusable** platform: one codebase, one data model and several districts.

@@ -1,0 +1,57 @@
+---
+import SectionHeading from '../components/SectionHeading.astro';
+import ContactLinks from '../components/ContactLinks.astro';
+import { getPerfil } from '../lib/perfil';
+import { useTranslations, type Lang } from '../i18n/utils';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const perfil = getPerfil(lang);
+---
+
+<section class="container-page py-16 sm:py-20">
+  <SectionHeading
+    eyebrow={lang === 'es' ? 'Hablemos' : "Let's talk"}
+    title={t('contact.title')}
+    lead={t('contact.lead')}
+  />
+
+  <div class="mt-10">
+    <ContactLinks lang={lang} contact={perfil.contact} />
+  </div>
+
+  <div class="mt-8 flex flex-wrap items-center gap-3">
+    <button
+      type="button"
+      data-copy-email
+      data-email={perfil.contact.email}
+      data-copied={t('contact.copied')}
+      class="inline-flex items-center gap-2 rounded-full border border-border bg-surface/60 px-4 py-2 text-sm text-fg transition hover:border-accent/50 hover:text-accent"
+    >
+      <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg>
+      <span data-copy-label>{t('contact.copy')}</span>
+    </button>
+    <span class="font-mono text-xs text-muted">{perfil.location}</span>
+  </div>
+</section>
+
+<script is:inline>
+  document.addEventListener('click', async function (event) {
+    var btn = event.target.closest('[data-copy-email]');
+    if (!btn) return;
+    var email = btn.getAttribute('data-email');
+    var label = btn.querySelector('[data-copy-label]');
+    if (!label) return;
+    try {
+      await navigator.clipboard.writeText(email);
+      var original = label.textContent;
+      label.textContent = btn.getAttribute('data-copied') || 'Copied';
+      setTimeout(function () {
+        label.textContent = original;
+      }, 1600);
+    } catch (e) {}
+  });
+</script>

@@ -1,0 +1,28 @@
+---
+title: "Management system + dashboard with 1.1M+ records"
+description: "Management and analytics platform with a REST API ETL, transactional upsert and idempotency, and operational dashboards over more than a million records."
+lang: en
+date: 2026-06-01
+stack: ["Python", "PHP", "REST API", "SQL (MariaDB)", "HTMX", "GitHub Actions"]
+featured: true
+order: 3
+---
+
+## Context
+
+Professional project for a **client**. It unifies operations in a management platform with dashboards and automatic synchronization from a legacy system without a public API.
+
+## The problem
+
+Data was scattered and queried by hand. Synchronization with the source system also produced duplicates and reprocessing, and there was no reliable view for tracking.
+
+## The solution
+
+- **ETL pipeline**: extraction from Google Drive, structured PDFs and a REST API; a `pdfplumber` parser, **SHA-256 hash deduplication** and **GitHub Actions** orchestration (scheduled runs).
+- **Synchronization**: **transactional upsert** and **idempotency** against the project database, with structured per-stage logging.
+- **Data model**: relational schema in MariaDB, normalization, indexes and cleanup of historical duplicates.
+- **Dashboard**: operational indicators, geographic segmentation and interactive cards over **1.1M+ records** (Bootstrap + HTMX, no external charting libraries).
+
+## Outcome
+
+A single platform to manage and query operations, with reliable data, no duplicates and reports that used to be built by hand.

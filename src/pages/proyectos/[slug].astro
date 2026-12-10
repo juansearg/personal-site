@@ -1,0 +1,41 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import ArticleLayout from '../../layouts/ArticleLayout.astro';
+import { route, useTranslations } from '../../i18n/utils';
+
+export async function getStaticPaths() {
+  const entries = await getCollection(
+    'proyectos',
+    ({ data }) => data.lang === 'es' && !data.draft
+  );
+  return entries.map((entry) => ({
+    params: { slug: entry.id.split('/').pop() },
+    props: { entry },
+  }));
+}
+
+interface Props {
+  entry: CollectionEntry<'proyectos'>;
+}
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const t = useTranslations('es');
+const slug = entry.id.split('/').pop()!;
+---
+
+<ArticleLayout
+  lang="es"
+  title={entry.data.title}
+  description={entry.data.description}
+  altPath={`/en/projects/${slug}/`}
+  date={entry.data.date}
+  badges={entry.data.stack}
+  backHref={route('projects', 'es')}
+  backLabel={t('projects.back')}
+  current="projects"
+  canonicalPath={`/proyectos/${slug}/`}
+  pdf={entry.data.pdf}
+  pdfLabel={entry.data.pdfLabel}
+>
+  <Content />
+</ArticleLayout>

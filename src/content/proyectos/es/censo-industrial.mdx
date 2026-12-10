@@ -1,0 +1,38 @@
+---
+title: "Censo industrial: plataforma de relevamiento municipal"
+description: "Sistema web para relevar el parque industrial de un municipio de la Provincia de Buenos Aires, con modelo multi-distrito y despliegue en contenedores."
+lang: es
+date: 2026-10-15
+stack: ["PHP 8.4", "Symfony 7", "MariaDB", "Nginx", "Docker/Podman", "HTMX", "Leaflet"]
+featured: true
+order: 2
+---
+
+## Contexto
+
+Proyecto de **consultoría independiente** para un **municipio de la Provincia de Buenos Aires**: disponibilizar la información del parque industrial (empresas y localidades) con georreferencia y mapas, más un backoffice para mantener los datos actualizados.
+
+## El problema
+
+El municipio necesitaba **publicar** la información de las industrias con **georreferencia y mapas**, y contar con una **herramienta de backoffice** para mantener los datos, dar de alta nuevas empresas y **extraer reportes**. La base original estaba pensada para un solo municipio: reutilizarla para otro partido obligaba a duplicar el sistema completo.
+
+## La solución
+
+- **Modelo multi-distrito**: entidad `Distrito` y jerarquía Provincia → Distrito → Localidad → Empresa; el distrito activo se define por configuración (`.env`) sin duplicar código.
+- **Stack**: PHP 8.4 + Symfony 7, MariaDB 11.4 y Nginx; frontend con Twig + Bootstrap + Tailwind y **HTMX** para interacciones sin build de JavaScript.
+- **Mapas**: OpenStreetMap + Leaflet, sin API key ni costos de licencia.
+- **Despliegue**: contenedores (Docker/Podman) con Nginx + PHP-FPM, TLS con Certbot y secretos por entorno.
+
+## Resultado
+
+Una plataforma reutilizable por distintos municipios, con un modelo de datos único, mapas, backoffice para altas y reportes, y formularios server-side simples de mantener.
+
+<figure class="mt-8">
+  <img src="/censo/mapa.jpg" alt="Mapa industrial interactivo con clusters por sector" class="w-full rounded-xl border border-border" />
+  <figcaption class="mt-2 text-xs text-muted">Mapa industrial interactivo: industrias agrupadas por sector (datos sintéticos).</figcaption>
+</figure>
+
+<figure class="mt-8">
+  <img src="/censo/buscador-filtros.jpg" alt="Buscador y filtros del directorio de industrias" class="w-full rounded-xl border border-border" />
+  <figcaption class="mt-2 text-xs text-muted">Buscador y filtros del directorio (datos sintéticos).</figcaption>
+</figure>

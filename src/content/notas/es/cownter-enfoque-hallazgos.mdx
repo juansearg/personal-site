@@ -1,0 +1,87 @@
+---
+title: "Cownter: enfoque y hallazgos"
+description: "De la detección por cajas al conteo point-based: datos, arquitecturas, split por escena y por qué el error se concentra en pocas escenas."
+lang: es
+date: 2026-11-07
+tags: ["Deep learning", "Detección", "Satélites", "HerdNet"]
+---
+
+En este trabajo abordamos el **conteo y la clasificación de ganado** (vacas, ovejas, guanacos) en imágenes satelitales de alta resolución para **estimar la población**. El recorrido va de la motivación al conteo point-based, con las métricas y los hallazgos que más me sorprendieron.
+
+## Motivación
+
+Un caso de uso concreto es la Patagonia: al ser libre de aftosa **sin vacunación**, el ganado no queda registrado como en el resto del país y no se sabe cuántos animales hay. Contar y clasificar desde el espacio permite **estimar la población** y apoyar decisiones de sanidad animal y ecología, sobre imágenes de CONAE–IGN (~0.3–0.5 m/px).
+
+## El problema
+
+Explotar la posibilidad de **contar y clasificar ganado en imágenes satelitales** de alta resolución para **estimar la población**: dada una imagen, estimar cuántos animales hay y de qué especie. El enfoque "humano" es detectar cada animal y contar; las dificultades son cajas de anotación de ~13 px (el animal es aún más chico), **grupos densos** y **terreno que se confunde** con animales.
+
+> Para contar bien, hay que detectar bien.
+
+## Los datos
+
+41 escenas (una adquisición = mismo campo/día), **824 imágenes** y **26.833 animales** anotados. Chubut y Santa Cruz concentran la mayoría; también hay escenas del Centro de Buenos Aires y de Parques Nacionales. Cinco especies: vaca, oveja, caballo, guanaco y chancho. Las escenas son casi mono-especie y la densidad varía muchísimo: desde feedlots de cientos de animales hasta estepa con ovejas dispersas.
+
+## Trabajos previos: cajas vs. puntos
+
+- **SENASA 2025 (cajas)**: Faster R-CNN con transfer learning desde COCO y post-procesamiento (supresión de contenedores, área factible, score máximo). Mejoró el MAE de 4.30 a 3.77 en una muestra de vacas, pero el límite eran los **falsos positivos donde no hay ganado**.
+- **HerdNet (puntos)**: un animal = un punto; el conteo es el número de máximos locales de un mapa de calor. Evita el problema de cajas superpuestas en grupos densos (FIDT, LMDS, stitcher).
+
+## Arquitecturas
+
+Probé dos familias:
+
+- **Detector por cajas**: Faster R-CNN (ResNet-50 + FPN, ~43.7 M de parámetros).
+- **Contador point-based**: HerdNet con backbone DLA-34 (~18 M), `loc_head` (heatmap de 1 canal, sigmoide) + `cls_head` (especie). El **conteo es especie-agnóstico**: sale del heatmap, no de la clasificación.
+
+Mi intento de mejorar el detector por cajas (augmentation, negativos de fondo, super-resolución) no generalizó en test. En objetos chicos y densos, las cajas tienen un techo; por eso pasamos a point-based para el **conteo**.
+
+## Split y métricas
+
+La decisión metodológica clave fue el **split por escena**: todas las imágenes de una misma escena caen juntas en train, dev o test. Si el mismo campo aparece en train y test, el modelo "hace trampa". La estratificación se resolvió con búsqueda local para equilibrar proporción de imágenes y de clases (y regiones en el k-fold).
+
+En conteo: MAE (error absoluto promedio), **MedAE** (el error típico, robusto a outliers), MAPE, SMAPE y m (proporcionalidad). La F1 mide **dónde** detectamos, no **cuántos** contamos: para conteo, la métrica reina es el MAE.
+
+## Metodología y entrenamiento
+
+- **Parcheo** de cada imagen en ventanas de **512×512 con overlap 128**; un animal entra en un parche si su **centro** cae dentro.
+- **De cajas a puntos**: se reutiliza el centro de cada caja como punto (`imagen, x, y, clase`).
+- **Entrenamiento**: Adam, scheduler lineal (3e-4 → 3e-6), 100 épocas; checkpoint elegido por **MAE** (suavizado EMA), no por F1.
+- **k-fold** (5 folds, por escena) para medir robustez; `dev` evaluado con el mismo *stitcher* que test.
+- **Azure ML**: entrenamiento como **command jobs** (imagen Docker en GHCR, clúster T4 `Standard_NC4as_T4_v3`, dataset en Blob y checkpoints con resume), con los YAML versionados en `docker/aml/`. Así corrí k-fold, grids y smoke tests sin GPU local.
+
+## Resultados
+
+El modelo final (HerdNet 512/128) dio en test **MAE 12.9** (MedAE 3) y **16.9 ± 2.7** en k-fold por escena. El parche 512/128 mejoró al baseline 1024 (test MAE 12.94 vs. 13.53; MedAE 3 vs. 5) porque elimina padding y suma muestras; no resuelve los grupos densos. Pero el promedio esconde mucho: dev y test no se comparan directo por la composición de escenas. `Gobernador Gregores`, un racimo denso, es casi la mitad del ground truth del dev y hunde su MAE; sin esa escena, dev es mejor que test.
+
+## Dos modos de falla
+
+1. **Grupos densos → sub-detección** (recall bajo): el heatmap no cubre el racimo.
+2. **Falsos positivos de terreno** (arbustos, rocas, manchas) → sobre-detección.
+
+El error está **concentrado en pocas escenas**; en las típicas, el error mediano ronda los 5 animales.
+
+## Ejemplos
+
+- **Buen caso**: `Gastre`, GT 18 → 17 detectados (error 1); en escenas típicas el error mediano ronda los 5 animales.
+- **Falla por densidad**: `Gobernador Gregores`, 1154 → 154 (recall 0.12): el heatmap no cubre el racimo.
+- **Falla por terreno**: `28 de Noviembre`, 8 → 97: el modelo dispara sobre arbustos y rocas.
+
+## Generalización
+
+Entrené un especialista en Chubut y lo comparé con el modelo general en el mismo test: **el general gana** (MAE 10.1 vs. 16.4). Con estos datos, más diversidad le gana a la especialización. El trabajo futuro es fine-tuning por región **con más datos**, y anotar regiones sin datos.
+
+## Trabajo futuro
+
+- Negativos de fondo (hard-negative mining) para el FP de terreno.
+- Más resolución / parche para separar grupos densos.
+- Clasificación de especie (ResNet-50) como etapa 2 y comparación.
+- Más datos y validación por escena.
+
+## Conclusiones
+
+- Un contador **point-based** para ganado en satélites de alta resolución, con conteo especie-agnóstico.
+- El **límite del conteo está en la detección**: grupos densos y falsos positivos de terreno.
+- Elegir el modelo por la **métrica objetivo** (MAE) cambió el resultado a la mitad.
+
+> Presentación completa: [Del conteo binario al multiclase (PDF)](/presentaciones/cownter-enecd-2026.pdf).

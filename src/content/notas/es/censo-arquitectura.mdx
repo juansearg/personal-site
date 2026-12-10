@@ -1,0 +1,47 @@
+---
+title: "Censo industrial: arquitectura multi-distrito en contenedores"
+description: "Cómo convertir un sistema pensado para un municipio en una plataforma multi-distrito con PHP/Symfony, MariaDB y contenedores, sin duplicar código."
+lang: es
+date: 2026-10-15
+tags: ["Arquitectura", "PHP", "Symfony", "Docker"]
+---
+
+## El punto de partida
+
+En mi etapa como **consultor independiente**, un municipio de la Provincia de Buenos Aires nos solicitó una **plataforma web** para disponibilizar la información del parque industrial con **georreferencia y mapas**, más una **herramienta de backoffice** para mantener los datos actualizados, dar de alta nuevas empresas y extraer reportes.
+
+La base original estaba pensada para **un solo municipio**: reutilizarla para otro partido obligaba a duplicar el sistema completo.
+
+## La decisión: modelar el distrito
+
+La solución fue introducir una entidad **Distrito** y una jerarquía clara:
+
+```
+Provincia → Distrito → Localidad → Empresa
+```
+
+El distrito activo se define por **configuración** (`.env`), así que el mismo código sirve para varios municipios sin ramas ni copias. Cada empresa y cada localidad pertenecen a un distrito.
+
+## Stack
+
+- **PHP 8.4 + Symfony 7**: formularios server-side, sin API platform ni app móvil.
+- **MariaDB 11.4** con Doctrine ORM.
+- **Nginx + PHP-FPM**.
+- **Twig + Bootstrap + Tailwind**, con **HTMX** para interacciones sin build de JavaScript.
+- **Leaflet + OpenStreetMap** para mapas, sin API key ni licencias.
+
+## Contenedores y despliegue
+
+- Stack en contenedores (**Docker/Podman**): Nginx, PHP-FPM y MariaDB en red interna.
+- El puerto de la base **no se expone**; solo 80/443.
+- **TLS con Certbot** (webroot) y renovación automática.
+- **Secretos por entorno** (`APP_SECRET`, passwords de DB); nada de secretos versionados.
+- Migraciones y seeds controlados; el distrito como variable de entorno.
+
+## Por qué HTMX
+
+Para un monolito con formularios, HTMX resuelve las interacciones (filtros, paginado, actualizaciones parciales) sin agregar un SPA ni un build step. Menos superficie y más simple de mantener.
+
+## Cierre
+
+La arquitectura multi-distrito + contenedores convierte un sistema de un solo municipio en una plataforma **reutilizable**: un código, un modelo de datos y varios distritos.

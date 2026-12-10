@@ -1,0 +1,196 @@
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/space-grotesk";
+@import "@fontsource-variable/jetbrains-mono";
+@import "tailwindcss";
+
+/* ---------------------------------------------------------------- */
+/* Tokens de tema (oscuro por defecto, .light para el modo claro)   */
+/* ---------------------------------------------------------------- */
+:root,
+:root.dark {
+  --bg: #0b0f14;
+  --surface: #0f1620;
+  --surface-2: #131c28;
+  --border: #1e2a38;
+  --fg: #e6edf3;
+  --muted: #8b98a5;
+  --accent: #22d3ee;
+  --accent-fg: #04141a;
+  --accent-soft: rgba(34, 211, 238, 0.12);
+  --grid: rgba(139, 152, 165, 0.06);
+  color-scheme: dark;
+}
+
+:root.light {
+  --bg: #f7f9fb;
+  --surface: #ffffff;
+  --surface-2: #eef3f7;
+  --border: #dce3ea;
+  --fg: #0b1620;
+  --muted: #55636f;
+  --accent: #0891b2;
+  --accent-fg: #ffffff;
+  --accent-soft: rgba(8, 145, 178, 0.12);
+  --grid: rgba(11, 22, 32, 0.05);
+  color-scheme: light;
+}
+
+@theme {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", Roboto, sans-serif;
+  --font-display: "Space Grotesk Variable", "Inter Variable", ui-sans-serif,
+    system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, Menlo,
+    monospace;
+  --radius-card: 1rem;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-border: var(--border);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-fg: var(--accent-fg);
+  --color-accent-soft: var(--accent-soft);
+}
+
+/* ---------------------------------------------------------------- */
+/* Base                                                             */
+/* ---------------------------------------------------------------- */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-sans);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    background-image: linear-gradient(var(--grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: 48px 48px;
+    background-attachment: fixed;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  ::selection {
+    background: var(--accent);
+    color: var(--accent-fg);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+}
+
+/* ---------------------------------------------------------------- */
+/* Utilidades propias                                              */
+/* ---------------------------------------------------------------- */
+@utility container-page {
+  width: 100%;
+  max-width: 68rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+
+@layer components {
+  .prose-article {
+    font-size: 1.0625rem;
+    line-height: 1.75;
+    color: var(--fg);
+  }
+  .prose-article > * + * {
+    margin-top: 1.15em;
+  }
+  .prose-article h2 {
+    margin-top: 2.2em;
+    font-size: 1.6rem;
+  }
+  .prose-article h3 {
+    margin-top: 1.8em;
+    font-size: 1.25rem;
+  }
+  .prose-article a {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .prose-article ul,
+  .prose-article ol {
+    padding-left: 1.4em;
+  }
+  .prose-article ul {
+    list-style: disc;
+  }
+  .prose-article ol {
+    list-style: decimal;
+  }
+  .prose-article li + li {
+    margin-top: 0.35em;
+  }
+  .prose-article blockquote {
+    border-left: 3px solid var(--accent);
+    padding-left: 1rem;
+    color: var(--muted);
+    font-style: italic;
+  }
+  .prose-article code {
+    font-family: var(--font-mono);
+    font-size: 0.9em;
+    background: var(--surface-2);
+    padding: 0.15em 0.4em;
+    border-radius: 5px;
+  }
+  .prose-article pre {
+    background: var(--surface-2) !important;
+    border: 1px solid var(--border);
+    border-radius: 0.75rem;
+    padding: 1rem 1.1rem;
+    overflow-x: auto;
+    font-size: 0.875rem;
+  }
+  .prose-article pre code {
+    background: transparent;
+    padding: 0;
+  }
+}
+
+/* ---------------------------------------------------------------- */
+/* Iconos del toggle de tema                                        */
+/* ---------------------------------------------------------------- */
+.theme-icon-sun {
+  display: none;
+}
+html.light .theme-icon-sun {
+  display: block;
+}
+html.light .theme-icon-moon {
+  display: none;
+}

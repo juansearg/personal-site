@@ -1,0 +1,34 @@
+---
+title: "Cownter: livestock detection and counting in satellite imagery"
+description: "BSc thesis (ENECD 2026): from box detection to point-based counting with deep learning on high-resolution satellite imagery."
+lang: en
+date: 2026-11-07
+stack: ["PyTorch", "Faster R-CNN", "HerdNet", "DLA-34", "Azure ML", "Docker", "COCO"]
+featured: true
+order: 1
+pdf: "/presentaciones/cownter-enecd-2026.pdf"
+pdfLabel: "View slides (ENECD 2026, ES)"
+---
+
+## The problem
+
+Explore the possibility of **counting and classifying livestock in satellite imagery** at high resolution to **estimate the population** (Pleiades / Pleiades NEO, ~0.3–0.5 m/px).
+
+## Approach
+
+- **Box detection** with Faster R-CNN (ResNet-50 FPN, transfer learning from COCO) plus post-processing: container suppression, feasible area and max score.
+- A shift to **point-based counting** with **HerdNet**: one animal = one point; the count is the number of local maxima of a heatmap (FIDT + LMDS + stitcher).
+- **Scene-based split** (no field leakage between train and test) and counting metrics (MAE, MedAE, MAPE) alongside detection F1.
+
+## Training on Azure ML
+
+Training runs as **Azure Machine Learning command jobs**: a Docker image on GHCR, a **T4** cluster (`Standard_NC4as_T4_v3`, min 0 / max 1), the input dataset on **Blob** and checkpoints in a persistent output with **resume** after preemption. Jobs are versioned as YAML under `docker/aml/` and launched with `az ml job create` / `submit.sh`, which made it possible to run **k-fold**, grids and smoke tests without local GPU infrastructure.
+
+## Data
+
+41 scenes, **824 images**, **26,833** annotated animals and 5 species (cow, sheep, horse, guanaco, pig), across regions of Patagonia and the Pampas.
+
+## Outcome
+
+The point-based counter (512/128 patch) reached **MAE 12.9** (MedAE 3) on test and **16.9 ± 2.7** under scene-based k-fold cross-validation. The error is concentrated in a few scenes: **dense herds** (under-detection) and **terrain false positives** (over-detection). Presented at the **1st National Meeting of Data Science Students (ENECD 2026)**.
+The project is still in development.

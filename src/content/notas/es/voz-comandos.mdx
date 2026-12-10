@@ -1,0 +1,41 @@
+---
+title: "Reconocimiento de comandos de voz: del espectrograma a la CNN+GRU"
+description: "Trabajo práctico sobre Speech Commands: baselines, CNN y CNN+GRU, F1 macro y evaluación con hablantes no vistos."
+lang: es
+date: 2026-11-25
+tags: ["Audio", "Deep learning", "Speech Commands", "CNN"]
+---
+
+Trabajo práctico de IA sobre Speech Commands. Código y resultados: [repositorio en GitHub](https://github.com/juansearg/speech_commands_tp).
+
+## El dataset
+
+**Speech Commands v0.02** (Google): audios de ~1 segundo, etiquetados por palabra (35 palabras + silencio). La etiqueta es el nombre de la carpeta. Es un problema de clasificación de audio con **clases desbalanceadas** y ruido del mundo real.
+
+## Preprocesado
+
+Cada audio se convierte a **espectrograma** y se normaliza. El split aleatorio usa una semilla fija (42) para reproducibilidad; el conjunto de **desarrollo** elige el modelo y el **test oficial** se evalúa al final. También se guarda una normalización reutilizable para no recalcular.
+
+## Modelos
+
+- Baselines de **regresión logística** (features básicas y extendidas).
+- **MLP** sobre el espectrograma aplanado.
+- **CNN** (de 1 a 3 bloques; las regularizadas con BatchNorm y Dropout).
+- **CNN + GRU** como modelo base final, y variantes con Dropout y un bloque convolucional extra.
+
+Cada modelo entrena en un **subproceso independiente**: al terminar se libera la memoria de GPU y se pueden encadenar corridas sin reiniciar el kernel.
+
+## La métrica
+
+La métrica principal es **F1 macro sobre las 35 palabras**, excluyendo `_silence_`: el test está desbalanceado y el silencio no aparece en entrenamiento. La exactitud y el F1 ponderado se reportan como secundarias.
+
+## Hablantes no vistos
+
+Además del split aleatorio, hay un experimento **speaker-disjoint**: se juntan train/dev/test, se separa 80/15/5 **por hablante** sin solapamiento y se evalúa el modelo en voces que nunca vio. Es un test balanceado y sin silencio, así que **no se compara** con el test oficial: mide generalización a voces nuevas.
+
+## Conclusiones y particularidades
+
+- La **CNN + GRU** captura estructura temporal que el MLP aplanado pierde.
+- El **F1 macro** castiga el desbalance y es más honesto que la accuracy para este dataset.
+- Evaluar en el split equivocado (aleatorio vs. por hablante) cambia por completo la lectura del resultado.
+- La **reproducibilidad** (semillas, versiones, subprocesos por modelo) fue central para comparar de forma justa.

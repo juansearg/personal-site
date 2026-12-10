@@ -1,0 +1,134 @@
+---
+import SectionHeading from '../components/SectionHeading.astro';
+import ExperienceTimeline from '../components/ExperienceTimeline.astro';
+import SkillGrid from '../components/SkillGrid.astro';
+import ContactLinks from '../components/ContactLinks.astro';
+import { getPerfil } from '../lib/perfil';
+import { useTranslations, type Lang } from '../i18n/utils';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const perfil = getPerfil(lang);
+---
+
+<section class="container-page py-16 sm:py-20">
+  <div class="max-w-3xl">
+    <p class="font-mono text-xs uppercase tracking-[0.22em] text-accent">
+      {t('about.title')}
+    </p>
+    <h1 class="mt-4 font-display text-4xl font-semibold tracking-tight text-fg sm:text-5xl">
+      {perfil.name}
+    </h1>
+    <p class="mt-4 text-xl text-accent">{perfil.roles.join(' · ')}</p>
+    <p class="mt-6 text-lg text-muted">{perfil.summary}</p>
+    <p class="mt-4 text-sm text-muted">{perfil.location} · {perfil.availability}</p>
+  </div>
+</section>
+
+<section class="border-t border-border/60 bg-surface/20">
+  <div class="container-page py-16 sm:py-20">
+    <SectionHeading
+      eyebrow={lang === 'es' ? 'Trayectoria' : 'Career'}
+      title={t('about.experienceTitle')}
+    />
+    <div class="mt-10 max-w-3xl">
+      <ExperienceTimeline items={perfil.experience} lang={lang} />
+    </div>
+  </div>
+</section>
+
+<section class="container-page py-16 sm:py-20">
+  <SectionHeading
+    eyebrow={lang === 'es' ? 'Herramientas' : 'Tools'}
+    title={t('home.skillsTitle')}
+  />
+  <div class="mt-10">
+    <SkillGrid groups={perfil.skills} />
+  </div>
+</section>
+
+<section class="border-t border-border/60 bg-surface/20">
+  <div class="container-page py-16 sm:py-20">
+    <div class="grid gap-12 lg:grid-cols-2">
+      <div>
+        <SectionHeading
+          eyebrow={lang === 'es' ? 'Formación' : 'Education'}
+          title={t('about.educationTitle')}
+        />
+        <ul class="mt-8 space-y-6">
+          {
+            perfil.education.map((item) => (
+              <li class="border-l border-border pl-5">
+                <div class="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
+                  <h3 class="font-display text-base font-semibold text-fg">{item.title}</h3>
+                  <p class="font-mono text-xs text-muted">{item.period}</p>
+                </div>
+                <p class="text-sm text-accent/90">{item.institution}</p>
+                {item.detail && <p class="mt-1 text-sm text-muted">{item.detail}</p>}
+                {item.link && (
+                  <a
+                    href={item.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="mt-1 inline-flex items-center gap-1 font-mono text-[0.68rem] uppercase tracking-wider text-accent hover:underline"
+                  >
+                    {lang === 'es' ? 'Ver más' : 'Learn more'}
+                    <svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg>
+                  </a>
+                )}
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <div>
+        <SectionHeading
+          eyebrow={lang === 'es' ? 'Idiomas' : 'Languages'}
+          title={t('about.languagesTitle')}
+        />
+        <ul class="mt-8 space-y-3">
+          {
+            perfil.languages.map((item) => (
+              <li class="flex items-center justify-between rounded-xl border border-border bg-surface/50 px-4 py-3">
+                <span class="text-sm text-fg">{item.language}</span>
+                <span class="font-mono text-xs text-muted">{item.level}</span>
+              </li>
+            ))
+          }
+        </ul>
+
+        <div class="mt-10">
+          <ContactLinks lang={lang} contact={perfil.contact} />
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="container-page py-16 sm:py-20">
+  <SectionHeading
+    eyebrow={lang === 'es' ? 'Comunidad' : 'Community'}
+    title={t('about.talksTitle')}
+  />
+  <div class="mt-10 grid gap-5 md:grid-cols-2">
+    {
+      perfil.talks.map((talk) => (
+        <a
+          href={talk.link}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="group rounded-2xl border border-border bg-surface/50 p-6 transition hover:border-accent/40 hover:bg-surface"
+        >
+          <p class="font-mono text-[0.7rem] uppercase tracking-wider text-accent">{talk.event}</p>
+          <h3 class="mt-2 font-display text-lg font-semibold text-fg group-hover:text-accent">{talk.title}</h3>
+          <p class="mt-2 text-sm text-muted">{talk.detail}</p>
+          <p class="mt-4 font-mono text-xs text-muted">{talk.place} · {talk.organizer}</p>
+        </a>
+      ))
+    }
+  </div>
+</section>

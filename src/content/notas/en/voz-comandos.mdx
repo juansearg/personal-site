@@ -1,0 +1,41 @@
+---
+title: "Voice command recognition: from spectrogram to CNN+GRU"
+description: "Coursework on Speech Commands: baselines, CNN and CNN+GRU, macro F1 and evaluation on unseen speakers."
+lang: en
+date: 2026-11-25
+tags: ["Audio", "Deep learning", "Speech Commands", "CNN"]
+---
+
+Coursework on Speech Commands. Code and results: [GitHub repository](https://github.com/juansearg/speech_commands_tp).
+
+## The dataset
+
+**Speech Commands v0.02** (Google): ~1-second audio clips labeled by word (35 words + silence). The label is the folder name. It is an audio classification problem with **imbalanced classes** and real-world noise.
+
+## Preprocessing
+
+Each clip is converted to a **spectrogram** and normalized. The random split uses a fixed seed (42) for reproducibility; the **development** set selects the model and the **official test** is evaluated at the end. A reusable normalization is saved to avoid recomputing.
+
+## Models
+
+- **Logistic regression** baselines (basic and extended features).
+- **MLP** over the flattened spectrogram.
+- **CNN** (1 to 3 blocks; the regularized ones with BatchNorm and Dropout).
+- **CNN + GRU** as the final base model, plus variants with Dropout and an extra convolutional block.
+
+Each model trains in an **independent subprocess**: GPU memory is released when it finishes, so runs can be chained without restarting the kernel.
+
+## The metric
+
+The main metric is **macro F1 over the 35 words**, excluding `_silence_`: the test set is imbalanced and silence does not appear in training. Accuracy and weighted F1 are reported as secondary.
+
+## Unseen speakers
+
+Besides the random split, there is a **speaker-disjoint** experiment: train/dev/test are merged, split 80/15/5 **by speaker** with no overlap, and the model is evaluated on voices it has never seen. It is a balanced test without silence, so it is **not comparable** to the official test: it measures generalization to new voices.
+
+## Conclusions and particularities
+
+- **CNN + GRU** captures temporal structure that the flattened MLP loses.
+- **Macro F1** penalizes imbalance and is more honest than accuracy for this dataset.
+- Evaluating on the wrong split (random vs. by speaker) completely changes how you read the result.
+- **Reproducibility** (seeds, versions, per-model subprocesses) was central to comparing fairly.

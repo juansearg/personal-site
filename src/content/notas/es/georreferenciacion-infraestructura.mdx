@@ -1,0 +1,39 @@
+---
+title: "Georreferenciar infraestructura lineal: de Excel a mapas interactivos en Python"
+description: "Cómo pasar progresivas (km) sobre trazas .geojson a coordenadas y armar tableros geoespaciales con Folium y GeoPandas, sin depender de licencias."
+lang: es
+date: 2025-05-30
+tags: ["GIS", "Python", "GeoPandas", "Folium", "Power BI"]
+---
+
+En infraestructura lineal (vías, caminos, ductos) los datos suelen venir en **progresivas**: "el punto está en el km 42,3 del ramal X". El problema es que para mapear necesitás **lat/lon**, no kilómetros.
+
+## El problema
+
+Los sistemas operativos reportan posiciones por progresiva, pero las herramientas de visualización esperan coordenadas. Convertir eso a mano es lento y propenso a errores, y no escala cuando hay cientos de puntos.
+
+## Primer enfoque: Excel + .geojson
+
+Armé un script en Python que:
+
+- toma un **Excel** con puntos intermedios (progresiva en km) y el nombre del ramal;
+- recorre los archivos **`.geojson`** lineales y encuentra la ubicación geográfica correspondiente por **interpolación lineal** sobre la geometría;
+- devuelve un Excel listo para usar en Power BI con el visual IconMap.
+
+El proyecto quedó abierto en [juansearg/progresivas_a_coordenadas](https://github.com/juansearg/progresivas_a_coordenadas) y sirve para trazas ferroviarias, caminos u otra infraestructura lineal sin bifurcaciones.
+
+## El salto a Python puro
+
+Power BI es potente, pero tiene límites: licencias, tipos de visual y dependencia del entorno. Con **Folium + GeoPandas** se puede construir el tablero geoespacial entero en Python:
+
+- mapa base interactivo con la red completa;
+- carga de datos desde `.geojson` y lógica de interpolación;
+- solución **open source**, ejecutable localmente o publicable en la web, sin costos de licencia.
+
+## Lo que aprendí
+
+- Lo importante es **interpolar sobre la distancia acumulada** de la geometría, respetando el sentido del ramal.
+- Conviene **separar los datos de la lógica**: el `.geojson` es la fuente, el script solo resuelve la ubicación.
+- Open source no es "menos profesional": es **control** sobre la herramienta y cero barreras de licencia.
+
+Este trabajo es la base geoespacial de la [Plataforma de Inteligencia Operativa](/proyectos/plataforma-inteligencia-operativa/), donde la red y las obras se exploran de forma interactiva.

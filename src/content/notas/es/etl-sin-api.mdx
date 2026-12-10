@@ -1,0 +1,49 @@
+---
+title: "ETL cuando no hay API: patrones que me funcionaron"
+description: "Cómo construir un pipeline confiable sobre sistemas heredados sin API pública: extracción, normalización, deduplicación y automatización."
+lang: es
+date: 2026-06-09
+tags: ["ETL", "Python", "Automatización", "Data Engineering"]
+---
+
+Trabajar con sistemas heredados que no exponen una API es más común de lo que parece. Estas son las decisiones que uso una y otra vez para que el pipeline sea **reproducible** y no una colección de scripts frágiles.
+
+## 1. Extraer, pero aislar el acceso al sistema
+
+La extracción (Selenium, scraping, lectura de archivos) debe vivir en un módulo aparte. Si mañana cambia la fuente, cambiás solo ese módulo y no todo el pipeline.
+
+```python
+# extract/legacy.py
+def fetch_records() -> list[dict]:
+    ...
+```
+
+## 2. Normalizar temprano y documentar las reglas
+
+Cada fuente tiene su propio formato. Normalizo a un esquema común **antes** de transformar, y dejo las reglas de calidad documentadas: qué campo es obligatorio, qué se considera duplicado, qué se descarta.
+
+## 3. Deduplicar con hash
+
+Para evitar registros repetidos entre corridas, calculo un **hash estable** de los campos clave:
+
+```python
+import hashlib, json
+
+def record_hash(record: dict) -> str:
+    payload = json.dumps(record, sort_keys=True, ensure_ascii=False)
+    return hashlib.sha256(payload.encode("utf-8")).hexdigest()
+```
+
+Si el hash ya existe, el registro se ignora o se actualiza según la lógica de negocio.
+
+## 4. Logging por etapa
+
+Un log estructurado por etapa (extracción, normalización, carga) hace que cuando algo falla sepas **dónde** falló y cuántos registros se procesaron. Sin esto, depurar es adivinar.
+
+## 5. Orquestar y versionar
+
+Corro el pipeline con un scheduler (GitHub Actions o cron) y versiono todo en git. La regla: si no está en el repo, no existe.
+
+## Cierre
+
+La diferencia entre un script y un pipeline es la **repetibilidad**: aislar la fuente, normalizar con reglas claras, deduplicar y dejar trazabilidad. Con eso, el sistema heredado deja de ser un problema y pasa a ser una fuente más.
