@@ -29,9 +29,26 @@ Each model trains in an **independent subprocess**: GPU memory is released when 
 
 The main metric is **macro F1 over the 35 words**, excluding `_silence_`: the test set is imbalanced and silence does not appear in training. Accuracy and weighted F1 are reported as secondary.
 
+## Results (official test)
+
+The model is chosen on **dev**; the official test is evaluated once at the end and is **descriptive**, not used for selection. Macro F1 over the 35 words (excluding `_silence_`):
+
+| Model | Dev macro F1 | Test macro F1 | Test weighted F1 | Test accuracy |
+|---|---:|---:|---:|---:|
+| `n0_mlp` | 0.778 | 0.755 | 0.904 | 0.849 |
+| `n1_cnn_min` | 0.493 | 0.540 | 0.740 | 0.663 |
+| `n2_cnn` | 0.841 | 0.760 | 0.915 | 0.861 |
+| `n2_gap` | 0.587 | 0.411 | 0.637 | 0.581 |
+| `n3_cnn` | 0.116 | 0.104 | 0.215 | 0.210 |
+| `n4_crnn` | 0.918 | 0.851 | 0.952 | 0.899 |
+| `n5_crnn_dropout` | 0.918 | **0.876** | 0.958 | 0.903 |
+| `n6_crnn_conv` | **0.932** | 0.865 | 0.958 | 0.905 |
+
+Logistic regression baselines were lower (dev macro F1 0.24 and 0.57) and have no official test in the results.
+
 ## Unseen speakers
 
-Besides the random split, there is a **speaker-disjoint** experiment: train/dev/test are merged, split 80/15/5 **by speaker** with no overlap, and the model is evaluated on voices it has never seen. It is a balanced test without silence, so it is **not comparable** to the official test: it measures generalization to new voices.
+Besides the random split, there is a **speaker-disjoint** experiment: train/dev/test are merged, split 80/15/5 **by speaker** with no overlap, and the model is evaluated on voices it has never seen. It is a balanced test without silence, so it is **not comparable** to the official test: it measures generalization to new voices. The `n6` trained with the speaker split reached **macro F1 0.939** and accuracy 0.946 on its speaker-disjoint test.
 
 ## Conclusions and particularities
 

@@ -29,9 +29,26 @@ Cada modelo entrena en un **subproceso independiente**: al terminar se libera la
 
 La métrica principal es **F1 macro sobre las 35 palabras**, excluyendo `_silence_`: el test está desbalanceado y el silencio no aparece en entrenamiento. La exactitud y el F1 ponderado se reportan como secundarias.
 
+## Resultados (test oficial)
+
+El modelo se elige en **dev**; el test oficial se evalúa una sola vez al final y es **descriptivo**, no se usa para seleccionar. F1 macro sobre las 35 palabras (sin `_silence_`):
+
+| Modelo | Dev F1 macro | Test F1 macro | Test F1 ponderado | Test accuracy |
+|---|---:|---:|---:|---:|
+| `n0_mlp` | 0.778 | 0.755 | 0.904 | 0.849 |
+| `n1_cnn_min` | 0.493 | 0.540 | 0.740 | 0.663 |
+| `n2_cnn` | 0.841 | 0.760 | 0.915 | 0.861 |
+| `n2_gap` | 0.587 | 0.411 | 0.637 | 0.581 |
+| `n3_cnn` | 0.116 | 0.104 | 0.215 | 0.210 |
+| `n4_crnn` | 0.918 | 0.851 | 0.952 | 0.899 |
+| `n5_crnn_dropout` | 0.918 | **0.876** | 0.958 | 0.903 |
+| `n6_crnn_conv` | **0.932** | 0.865 | 0.958 | 0.905 |
+
+Los baselines de regresión logística quedaron por debajo (dev F1 macro 0.24 y 0.57) y no tienen test oficial en los resultados.
+
 ## Hablantes no vistos
 
-Además del split aleatorio, hay un experimento **speaker-disjoint**: se juntan train/dev/test, se separa 80/15/5 **por hablante** sin solapamiento y se evalúa el modelo en voces que nunca vio. Es un test balanceado y sin silencio, así que **no se compara** con el test oficial: mide generalización a voces nuevas.
+Además del split aleatorio, hay un experimento **speaker-disjoint**: se juntan train/dev/test, se separa 80/15/5 **por hablante** sin solapamiento y se evalúa el modelo en voces que nunca vio. Es un test balanceado y sin silencio, así que **no se compara** con el test oficial: mide generalización a voces nuevas. El `n6` entrenado con split por hablante dio **F1 macro 0.939** y accuracy 0.946 en su test speaker-disjoint.
 
 ## Conclusiones y particularidades
 

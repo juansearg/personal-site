@@ -13,7 +13,7 @@
   "summary": "Data Scientist experienced in predictive models (classification, regression, forecasting and clustering), ETL pipelines and dashboards. I work with Python, SQL, scikit-learn, XGBoost and Power BI, integrating heterogeneous sources and automating processes. Final-year Data Science student.",
   "stats": [
     { "value": "+1.1M", "label": "records integrated" },
-    { "value": "+15,000", "label": "assets managed" },
+    { "value": "+15,000", "label": "assets migrated" },
     { "value": "3 days → hours", "label": "reporting time" },
     { "value": "5+", "label": "sources unified" }
   ],

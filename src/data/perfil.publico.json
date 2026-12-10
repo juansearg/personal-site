@@ -13,7 +13,7 @@
   "summary": "Data Scientist con experiencia en modelos predictivos (clasificación, regresión, forecasting y clustering), pipelines ETL y dashboards. Trabajo con Python, SQL, scikit-learn, XGBoost y Power BI, integrando fuentes heterogéneas y automatizando procesos. Estudiante avanzado de la Licenciatura en Ciencia de Datos.",
   "stats": [
     { "value": "+1.1M", "label": "registros integrados" },
-    { "value": "+15.000", "label": "activos gestionados" },
+    { "value": "+15.000", "label": "activos migrados" },
     { "value": "3 días → horas", "label": "tiempo de reportes" },
     { "value": "5+", "label": "fuentes unificadas" }
   ],
