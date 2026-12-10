@@ -12,7 +12,8 @@ pequeños scripts vanilla para el tema y el copiar email).
 - Tailwind CSS v4 (tokens de diseño propios)
 - MDX para proyectos y notas (Content Collections)
 - Fuentes self-hosted (Inter, Space Grotesk, JetBrains Mono)
-- Destino: **S3 + CloudFront** (Terraform en este mismo repo, fase infra)
+- Desplegado en **S3 + CloudFront** (Terraform en `terraform/`).
+  Sitio: **https://juancarrizo.dev**
 
 ## Requisitos
 
@@ -43,13 +44,13 @@ src/
 ├── styles/         # tokens y estilos base
 └── views/          # cuerpo de páginas reutilizable por idioma
 public/
-└── cv/             # PDFs del CV (ES/EN) — placeholder a reemplazar
+└── cv/             # PDFs del CV (ES/EN)
 ```
 
 ## Contenido
 
-El contenido estructurado sale de `src/data/perfil.publico.*.json` (curado desde
-el perfil completo; **sin teléfono**). Los proyectos y notas se escriben en MDX
+El contenido estructurado sale de `src/data/perfil.publico.*.json`. Los proyectos
+y notas se escriben en MDX
 bajo `src/content/`. Para publicar una nota nueva: agregá el `.mdx` en
 `src/content/notas/es/` y su par en `en/` con el **mismo nombre de archivo**
 (así funciona el cambio de idioma), y hacé build/deploy.
@@ -61,9 +62,13 @@ bajo `src/content/`. Para publicar una nota nueva: agregá el `.mdx` en
 - Cada página emite `hreflang` ES/EN y `x-default`.
 - Los slugs de proyecto/nota se comparten entre idiomas para el *language switch*.
 
-## Pendientes
+## Deploy
 
-- [ ] Dominio real + actualizar `site` en `astro.config.mjs`.
-- [ ] PDFs reales del CV (reemplazar los placeholder en `public/cv/`).
-- [ ] Terraform S3 + CloudFront + Route53/ACM.
-- [ ] GitHub Actions: build → `s3 sync` → invalidación de CloudFront.
+- **URL:** https://juancarrizo.dev
+- **Infra:** S3 (privado) + CloudFront (OAC) + ACM + Route53, definida en `terraform/`.
+- **CI/CD:** GitHub Actions: build → `s3 sync` → invalidación de CloudFront en cada push a `main`.
+
+## Roadmap
+
+- Más proyectos y notas.
+- Mejoras de accesibilidad y SEO.
