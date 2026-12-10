@@ -2,8 +2,7 @@ import { defineConfig } from 'astro/config';
 import mdx from '@astrojs/mdx';
 import tailwindcss from '@tailwindcss/vite';
 
-// TODO: reemplazar por el dominio real cuando se compre (Fase infra).
-const SITE = 'https://example.com';
+const SITE = 'https://juancarrizo.dev';
 
 export default defineConfig({
   site: SITE,

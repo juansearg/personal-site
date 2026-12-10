@@ -1,0 +1,5 @@
+# Copiá este archivo a terraform.tfvars y ajustá si hace falta.
+domain      = "juancarrizo.dev"
+aws_region  = "us-east-1"
+bucket_name = "juancarrizo-dev-site"
+create_www  = true
